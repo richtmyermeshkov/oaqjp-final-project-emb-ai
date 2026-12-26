@@ -10,16 +10,8 @@ def render_index_page():
 @app.route("/emotionDetector")
 def sent_detector():
     text_to_analyze = request.args.get('textToAnalyze')
-    print(text_to_analyze)
-
     emotions = emotion_detector(text_to_analyze)
-    print(emotions)
-    
-    de = emotions['dominant_emotion']
-    print(de)
-
-    return f"For the given statement, the system response is {emotions}. The dominant emotion is {de}."
-
+    return f"For the given statement, the system response is {emotions}. The dominant emotion is {emotions['dominant_emotion']}."
 
 if __name__ == "__main__":
     app.run(debug=True)
