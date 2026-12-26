@@ -11,7 +11,13 @@ def render_index_page():
 def sent_detector():
     text_to_analyze = request.args.get('textToAnalyze')
     emotions = emotion_detector(text_to_analyze)
-    return f"For the given statement, the system response is {emotions}. The dominant emotion is {emotions['dominant_emotion']}."
+    de = emotions['dominant_emotion']
+    if de == 'None':
+        val = "Invalid text! "
+    else:
+        val = f"For the given statement, the system response is {emotions}. The dominant emotion is {de}."
+    
+    return val 
 
 if __name__ == "__main__":
     app.run(debug=True)
